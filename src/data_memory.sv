@@ -18,9 +18,7 @@ module data_memory
 
    assign addr_ = addr[9:0]/4;
 
-   always_ff @(posedge clk or posedge rst) begin
-      if (rst) begin
-      end
+   always_ff @(posedge clk) begin
       if (we) begin
          // memory[addr_] <= data[7:0];
          // memory[addr_+1] <= data[15:8];

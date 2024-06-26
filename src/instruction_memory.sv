@@ -19,7 +19,7 @@ module instruction_memory
    assign data = instMemory[addr_];
 
     initial begin
-        $readmemh("/Users/akash/Documents/Scripts/Digital/risc-v/out/dump", instMemory);
+        // $readmemh("/Users/akash/Documents/Scripts/Digital/risc-v/out/dump", instMemory);
         $display("foo");
     end
 

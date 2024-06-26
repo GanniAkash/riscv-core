@@ -1,3 +1,8 @@
+`include "instruction_memory.sv"
+`include "data_memory.sv"
+`include "alu.sv"
+`include "register_file.sv"
+
 
 module core
   (
