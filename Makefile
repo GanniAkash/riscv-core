@@ -1,8 +1,8 @@
 OUTDIR = out
 TESTDIR = tests
-SRCDIR = /Users/akash/Documents/Scripts/Digital/risc-v
+SRCDIR = ./src/
 SCRIPTDIR = scripts
-synth = /Users/akash/Documents/Scripts/Digital/synth.sh
+synth = /mnt/c/Users/gakas/Onedrive/Documents/Scripts/Digital/synth.sh
 
 VCD_FILE = $(OUTDIR)/output.vcd
 DUMP = $(OUTDIR)/dump
@@ -20,19 +20,19 @@ all: $(VCD_FILE)
 
 $(VCD_FILE): $(SRC_FILES) $(DUMP)
 	$(synth) -cr -I $(SRCDIR) -b tb_core -o $(OUTDIR)/core $(TESTBENCH_FILE)
-	vvp $(OUTDIR)/core.o &
+	vvp $(OUTDIR)/core.out &
 
 $(DUMP): $(HEX)
 	python $(SCRIPTDIR)/hex_dump.py $(HEX)
 
 $(HEX): $(ELF)
-	riscv32-unknown-elf-objcopy -O ihex $(ELF) -D $(HEX)
+	riscv64-unknown-linux-gnu-objcopy -O ihex $(ELF) -D $(HEX)
 
 $(ELF): $(LINKER) $(OBJ)
-	riscv32-unknown-elf-ld -T$(LINKER) $(OBJ) -o $(ELF)
+	riscv64-unknown-linux-gnu-ld -melf32lriscv -T$(LINKER) $(OBJ) -o $(ELF)
 
 $(OBJ): $(TESTFILE)
-	riscv32-unknown-elf-gcc -c $(TESTFILE) -o $(OBJ) -march=rv32i -mabi=ilp32 -lgcc -lc
+	riscv64-unknown-linux-gnu-gcc -march=rv32i -c $(TESTFILE) -o $(OBJ) -march=rv32i -mabi=ilp32 -lgcc -lc
 
 clean:
 	rm -rf $(OUTDIR)/*
